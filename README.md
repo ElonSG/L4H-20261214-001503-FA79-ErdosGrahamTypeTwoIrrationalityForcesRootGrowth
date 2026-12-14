@@ -1,3 +1,19 @@
+# Erdős and Graham’s growth conjecture for Type 2 irrationality sequences
+
+## Original statement
+
+Must every Type 2 irrationality sequence $(a_n)_{n\ge 1}$ satisfy $a_n^{1/n}\to+\infty$?
+
+## Source or original work
+
+Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, 1980, page 63. The final sentence of the paragraph beginning “We might call”, on a necessary growth condition.
+
+## Definitions and assumptions
+
+A Type 2 irrationality sequence is a strictly increasing sequence $(a_n)_{n\ge 1}$ of positive integers such that for every sequence $(b_n)_{n\ge 1}$ of positive integers with $b_n/a_n\to 1$, the real series $\sum_{n=1}^{\infty}1/b_n$ converges to an irrational number.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
