@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-001503-FA79-ErdosGrahamTypeTwoIrrationalityForcesRootGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "04b8e7da5c8a06fbba38e0fa38ec788e168fed3398e10de12ccaeb991f80a3ce",
+      "source": {
+        "revision": "3d7197f771857615471bb6292d066d1ebce9cbcc",
+        "path": "README.md",
+        "sha256": "35660ef266b85b5e3b7d995892969f5ac4f047e74b633b8cf67ccaf240934d24",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, page 63. The final sentence of the paragraph beginning “We might call”, on a necessary growth condition.",
+        "prior_credit": "Liam Price reported the strictly increasing counterexample and shared the standalone Lean formalization in May 2026. The post credits GPT-5.5 Pro for the argument, Aristotle for the formalization and Claude Opus 4.7 for the cleanup."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must every Type 2 irrationality sequence $(a_n)_{n\\ge 1}$ satisfy $a_n^{1/n}\\to+\\infty$?",
+          "title": "Erdős and Graham’s growth conjecture for Type 2 irrationality sequences",
+          "value": "A counterexample must give a strictly increasing sequence whose every asymptotically equivalent positive integer replacement has a convergent irrational reciprocal sum."
+        },
+        "zh": {
+          "statement": "每个第二类无理序列 $(a_n)_{n\\ge 1}$ 都满足 $a_n^{1/n}\\to+\\infty$ 吗？",
+          "title": "埃尔德什与格雷厄姆关于第二类无理序列的增长猜想",
+          "value": "一个反例必须给出严格递增的序列，使每个渐近等价的正整数替换都有收敛的无理倒数和。"
+        }
+      }
+    }
+  }
 }
