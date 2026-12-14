@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a strictly increasing sequence $(a_n)_{n\\ge 1}$ of positive integers",
+      "id": "en-base-sequence",
+      "lean_fragment": "∀ a : ℕ → ℕ, StrictMono a → (∀ n : ℕ, 0 < a n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若正整数序列 $(a_n)_{n\\ge 1}$ 严格递增",
+      "id": "zh-base-sequence",
+      "lean_fragment": "∀ a : ℕ → ℕ, StrictMono a → (∀ n : ℕ, 0 < a n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every sequence $(b_n)_{n\\ge 1}$ of positive integers with $b_n/a_n\\to 1$",
+      "id": "en-asymptotic-replacements",
+      "lean_fragment": "∀ b : ℕ → ℕ, (∀ n : ℕ, 0 < b n) →\n    Filter.Tendsto (fun n : ℕ => (b n : ℝ) / (a n : ℝ)) Filter.atTop (nhds (1 : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个满足 $b_n/a_n\\to 1$ 的正整数序列 $(b_n)_{n\\ge 1}$",
+      "id": "zh-asymptotic-replacements",
+      "lean_fragment": "∀ b : ℕ → ℕ, (∀ n : ℕ, 0 < b n) →\n    Filter.Tendsto (fun n : ℕ => (b n : ℝ) / (a n : ℝ)) Filter.atTop (nhds (1 : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the real series $\\sum_{n=1}^{\\infty}1/b_n$ converges to an irrational number.",
+      "id": "en-convergent-irrational-sum",
+      "lean_fragment": "Summable (fun n : ℕ => (1 : ℝ) / (b n : ℝ)) ∧\n      Irrational (tsum (fun n : ℕ => (1 : ℝ) / (b n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "实数级数 $\\sum_{n=1}^{\\infty}1/b_n$ 都收敛到无理数",
+      "id": "zh-convergent-irrational-sum",
+      "lean_fragment": "Summable (fun n : ℕ => (1 : ℝ) / (b n : ℝ)) ∧\n      Irrational (tsum (fun n : ℕ => (1 : ℝ) / (b n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every Type 2 irrationality sequence $(a_n)_{n\\ge 1}$ satisfy $a_n^{1/n}\\to+\\infty$?",
+      "id": "en-universal-root-growth",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / ((n : ℝ) + 1))) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个第二类无理序列 $(a_n)_{n\\ge 1}$ 都满足 $a_n^{1/n}\\to+\\infty$ 吗？",
+      "id": "zh-universal-root-growth",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / ((n : ℝ) + 1))) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c43c08d833a71aecec749cf03069327325b3619",
+  "reading": {
+    "en": {
+      "contribution": "A disproof gives a strictly increasing positive integer sequence whose reciprocal sum converges to an irrational number under every admissible replacement and whose roots fail to tend to infinity. The published counterexample has roots with lower limit one.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the conjecture in their 1980 monograph. Liam Price reported the counterexample in May 2026 and credited GPT-5.5 Pro for the argument, Aristotle for the Lean formalization, and Claude Opus 4.7 for the cleanup.",
+      "motivation": "The question asks how slowly an increasing sequence of positive denominators can grow while the reciprocal sum stays irrational under every asymptotically equivalent positive integer replacement.",
+      "statement": "Must every Type 2 irrationality sequence $(a_n)_{n\\ge 1}$ satisfy $a_n^{1/n}\\to+\\infty$?",
+      "title": "Erdős and Graham’s growth conjecture for Type 2 irrationality sequences"
+    },
+    "zh": {
+      "contribution": "一个否证要给出严格递增的正整数序列，使每个渐近等价的正整数替换都有收敛的无理倒数和，同时该序列的各项开相应次数的根未趋于无穷。公开反例进一步使这些根的下极限等于一。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在 1980 年的专著中提出猜想。利亚姆·普赖斯于 2026 年 5 月报告反例，并在帖中将论证、Lean 形式化和整理分别归功于 GPT-5.5 Pro、Aristotle 和 Claude Opus 4.7。",
+      "motivation": "这道题研究分母的增长与倒数和的关系。若把分母替换为任意渐近等价的正整数列，倒数和仍收敛到无理数，原分母序列是否必须有更快的增长？",
+      "statement": "每个第二类无理序列 $(a_n)_{n\\ge 1}$ 都满足 $a_n^{1/n}\\to+\\infty$ 吗？",
+      "title": "埃尔德什与格雷厄姆关于第二类无理序列的增长猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-001503-FA79-ErdosGrahamTypeTwoIrrationalityForcesRootGrowth",
+  "review_scope": {
+    "boundary_cases": "形式下标 n=0 即原题下标 1，指数从 1 开始，正分母排除零。改变有限多个正 b 项只调整一个有理数并保留可和性。外部声明的指数 1/n 与目标 1/(n+1) 在尾部等价地表达趋于无穷。",
+    "correspondence": {
+      "conclusion": "对每个满足上述完整条件的 a，冻结正向结论为各项取相应次数方根趋于正无穷。Price 的存在性反例可用于否证。",
+      "correspondence": "以 Lean 第 n 项对应原文第 n+1 项。StrictMono 和正性覆盖 a 的定义域，内层蕴含覆盖 b 的限定全称，Summable 与 Irrational 复原实数倒数和的两项要求，最后以实数 atTop 表达根增长。",
+      "definitions": "第二类无理序列是严格递增正整数列，任一与之渐近等价的正整数列的倒数级数都收敛到无理数。1988 年的重述明示严格递增。",
+      "hypotheses": "外层 a 的每项正且严格递增。任意内层 b 的每项正，且实数比值 b/a 趋于 1。只有同时满足这两条替换条件时才要求 b 的倒数和性质。",
+      "reviewer": "site-review-1Ez2bmBeqGlqTmK1NqLcy0t0_ODg43QHBm87-QI55nU",
+      "scope": "覆盖专著原定义下的增长猜想整句。单独的双指数列问题、整数倍扰动及有界加法扰动属于其他命题。外部反例适用于此范围，本站验证须由题仓正式回执完成。",
+      "source_statement": "专著 1980 年第 63 页第二个定义段以 Probably 提出第二类无理序列的根增长必要性。固定目录把该句列为 Erdős Problem 263 的第二问。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib，并直接写出闭合命题。与 Price 的固定独立源码比较时使用同一实数倒数及极限含义和正底数的实数幂单调性。来源审查核对了源码和数学转接，Lean 内核和本站的验收以题仓 CI 与同次回执为准。",
+    "domains": "Lean 两列均为从自然数到自然数的函数，逐项正性还原题面的正整数值域。比值、倒数、级数和及实数幂全部在实数中求值。",
+    "nonvacuity": "每个正的 a 至少有自替换 b=a。严格递增的调和分母满足外层初始条件却不具替换性质。Price 的严格递增块序列则满足全部前提，因而可实质检验根增长断言。",
+    "preparer": "site-publication-0c43c08d833a71aecec749cf03069327325b3619",
+    "reviewer": "site-review-1Ez2bmBeqGlqTmK1NqLcy0t0_ODg43QHBm87-QI55nU",
+    "source_sha256": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263",
+    "target_digest": "04b8e7da5c8a06fbba38e0fa38ec788e168fed3398e10de12ccaeb991f80a3ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "1980 monograph, page 63. The final sentence of the paragraph beginning “We might call”, on a necessary growth condition.",
+    "path": "README.md",
+    "prior_credit": "Liam Price reported the strictly increasing counterexample and shared the standalone Lean formalization in May 2026. The post credits GPT-5.5 Pro for the argument, Aristotle for the formalization and Claude Opus 4.7 for the cleanup.",
+    "revision": "0c43c08d833a71aecec749cf03069327325b3619",
+    "sha256": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263"
+  },
+  "source_digest": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263",
+  "sources": {
+    "README.md": {
+      "sha256": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ a : ℕ → ℕ, StrictMono a → (∀ n : ℕ, 0 < a n) →\n  (∀ b : ℕ → ℕ, (∀ n : ℕ, 0 < b n) →\n    Filter.Tendsto (fun n : ℕ => (b n : ℝ) / (a n : ℝ)) Filter.atTop (nhds (1 : ℝ)) →\n    Summable (fun n : ℕ => (1 : ℝ) / (b n : ℝ)) ∧\n      Irrational (tsum (fun n : ℕ => (1 : ℝ) / (b n : ℝ)))) →\n  Filter.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / ((n : ℝ) + 1))) Filter.atTop Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "04b8e7da5c8a06fbba38e0fa38ec788e168fed3398e10de12ccaeb991f80a3ce"
+  },
+  "target_id": "proposition"
+}
