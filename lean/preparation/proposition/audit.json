@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的第零项对应题面的第一项，且同样要正。若仅写 StrictMono，零起始的严格递增自然数列也会进入。",
+      "clause": "en-base-sequence",
+      "conclusion": "此片段限定了增长断言的候选序列。只满足外层两项条件的序列仍须满足全体正整数替换的倒数性质。",
+      "definitions": "StrictMono 对所有 i<j 给出 a(i)<a(j)。与整数的线性顺序配合，这恰好等价于每一对相邻项都严格递增。",
+      "dependencies": "此处只使用 Mathlib 中自然数的顺序及 StrictMono 的通常含义。相邻严格增长能通过传递性推出任意两项的次序关系。",
+      "hypotheses": "对 a 每一项施加 0<a(n) 消除了自然数中的零，且没有加入增长速率、整除关系或任何预设的可和条件。",
+      "nonvacuity": "a(n)=n+1 已满足此处的定义域和次序，故这两个前提相容。完整的第二类无理性前提由 Price 构造的严格递增序列实现。",
+      "quantifiers": "最外层对每个自然数序列 a 量化，StrictMono 和逐项正性均位于这个量词之内，随后才固定 a 讨论替换。",
+      "scope_and_credit": "1980 年专著前一段使用严格递增的约定，1988 年第 105 页第二种定义明确写出 a₁<a₂<⋯，为本英文限制提供直接依据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "出现相邻相同值的基准列会被 StrictMono 排除。a 的第一项允许恰为 1，这与正整数的定义一致。",
+      "clause": "zh-base-sequence",
+      "conclusion": "满足严格递增与正性后，还需验证中文假设中关于所有渐近等价正整数替换的条件，才可将 a 代入根增长结论。",
+      "definitions": "用 a(n) 表示中文 a 的第 n+1 项。逐项大于零给出正整数值，严格单调给出前项的数值小于任何后项。",
+      "dependencies": "基准列 a 的自然下标平移同时用于 b 和根指数。平移是一一对应，保留项间顺序以及每一项的正性。",
+      "hypotheses": "严格递增约束施加于被替换的基准序列。2026 年 4 月 2 日目录修订将这一条件放回题面，1988 年原作者的重述明示严格不等号。",
+      "nonvacuity": "若取 a(n)=n+1，尽管正且严格递增，自替换给出发散的调和级数。这个例子显示后续的无理性假设增加了实质限制。",
+      "quantifiers": "中文的泛指若适用于任意一个完整序列 a，Lean 在序列与各前提外统一使用全称量词，逐项正性适用于每一个自然下标。",
+      "scope_and_credit": "埃尔德什和格雷厄姆原问使用渐近等价替换。DeepMind 旧目标省略严格递增，旧反例的稀疏降落超出这版中文题面。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正的基准分母保证每项实数比值有定义。改变有限多个正 b 项不改极限，也只给级数增减一个有理数。",
+      "clause": "en-asymptotic-replacements",
+      "conclusion": "对每个满足两项条件的 b，必须分别证明它的倒数级数可和且和无理。存在某一个好的替换列不足以证明完整前提。",
+      "definitions": "两个自然数项先强制转换为实数，再作除法。源过滤器 atTop 使自然下标趋于无穷，目标过滤器 nhds 1 表示实数比值趋于 1。",
+      "dependencies": "1980 年原句、2026 年目录和 Price 的声明都用 b/a。固定 Formal Conjectures 使用倒向比值，正实数取倒数在 1 连续，两式等价。",
+      "hypotheses": "每项 b(n)>0 且 b(n)/a(n)→1 便可使用结论。替换列允许重复和局部下降，也允许任意有限个正整数初值。",
+      "nonvacuity": "b=a 始终通过替换条件，因为每个 a(n) 都为正，所有比值精确为 1。因此内层量词至少包含基准列自身。",
+      "quantifiers": "给定一个 a，内层对每个 b : ℕ → ℕ 量化。b 的每一项为正及其比值趋于一共同限制这个内层全称，没有要求所有 b 共用一个阈值。",
+      "scope_and_credit": "此处将专著第二种无理序列的定义作为 Q2 的前提。整数倍替换和固定有界加法替换是专著的另外两种定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个零项会违反 b 逐项为正，即使它不改变比值极限。仍为正的有限首项变化可自由出现，且有限倒数差在有理数域。",
+      "clause": "zh-asymptotic-replacements",
+      "conclusion": "替换结论同时附着于同一个 b 的同一个实数倒数级数。该全称条件整体再作为外层根增长蕴含的前提。",
+      "definitions": "比值是在实数中求得的 b 项除以对应 a 项。给任意正误差，b/a 的 Tendsto 意味存在阈值使后续所有比值与 1 的距离小于误差。",
+      "dependencies": "对可和性可由比值趋于 1 取得尾部 b(n)≥a(n)/2 的比较界。Price 的分母清除证明进一步处理保证无理性的部分。",
+      "hypotheses": "对替换列只登记了正整数值和比值极限。b 的单调性、与 a 在某个位置后完全相等、或固定绝对误差界都未加入假设。",
+      "nonvacuity": "除了 b=a，令第一项增加 1、其余各项保持 a，即得不同的合法 b。比值从第二项起恒为 1。",
+      "quantifiers": "对固定 a，中文的对每个 b 由内层全称实现。两条蕴含依次读取为 b 逐项为正和比值趋于 1 时，必须给出其级数的两个结论。",
+      "scope_and_credit": "埃尔德什 1988 年重述保留了 b/a→1。Bloom 2026 年固定目录明确 b 是正整数列，Price 的谓词也正好保留同一替换定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib 的不可和 tsum 取 0。显式 Summable 保证数学意义直接对应题面，即使上游写法只凭无理性也能排除有理数 0。",
+      "clause": "en-convergent-irrational-sum",
+      "conclusion": "数学原文称级数的和无理。这要求级数有一个实数和，该和属于实数中的无理部分。合取正好落实这两项要求。",
+      "definitions": "强制转型后的实数函数 n↦1/b(n) 是级数通项。Summable 表示存在实数和，tsum 取该和，Irrational 排除它等于任何有理数。",
+      "dependencies": "本条只使用实数级数的 Summable、tsum 及实数有理性判定。Price 源码以实数逆元表示通项，与一除以该正整数的值相同。",
+      "hypotheses": "级数受当前 b 的正性与比值条件约束。目标把收敛明确写入结论，无需先假定一个单独的总和变量或事先给出收敛速度。",
+      "nonvacuity": "正项级数有可能发散或收敛到有理数。b(n)=n+1 给出发散，b(n)=2^(n+1) 给出有理和 1，这两个情形分别说明需要核对的性质。",
+      "quantifiers": "在任意合格 b 的作用域内，Summable 和 Irrational 由同一个合取连接。两个性质均针对 b 的整个倒数级数。",
+      "scope_and_credit": "专著第二种定义和固定目录的倒数和均按所给 b 计算。对未经扰动的双指数列求和无法验证这里的全称条件，Q1 仍是独立的子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下标对应关系把 Lean 的 n=0 映到书写中的 n=1，不删去首项。即使比较只在尾部成立，有限首项仍可纳入收敛和无理性的判断。",
+      "clause": "zh-convergent-irrational-sum",
+      "conclusion": "中文的收敛到无理数完整对应实数倒数级数可和且其和无理。没有把部分和的有理性误当作整个级数的有理性。",
+      "definitions": "中文上限为无穷的和通过自然数上的 tsum 表达。Summable 使 tsum 等于实数部分和极限，Irrational 再排除有理值。",
+      "dependencies": "可和性由比较估计得到，无理性由分母清除得到。这两个步骤在固定源码的 denom_clearing_criterion 中共同支撑合取。",
+      "hypotheses": "每个通项以正 b 为分母，从而数学倒数与 Lean 的实数除法相符。收敛性用于确认实际级数和的含义。",
+      "nonvacuity": "Price 构造先控制尾和并证明每个替换级数可和。若某一 b 的和有理，乘以其固定分母及前缀分母乘积会给出趋零的正整数。",
+      "quantifiers": "中文的都承接对每个合格 b 的全称量词。各个 b 可有自己的和，不要求所有替换列共享同一个无理值。",
+      "scope_and_credit": "原作者提出的性质要求全体渐近等价列的和无理。Price 的完整反例使用同一性质，且在固定源码中明确记录可和性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 第零个下标用一次方，准确对应原书第一项。对 n≥1，固定外部源码用的根与冻结根的对数相差因子 n/(n+1)，这不影响趋于无穷。",
+      "clause": "en-universal-root-growth",
+      "conclusion": "冻结的是正向全称蕴含 P。一个满足全部前提并有任意大下标的根小于 2 的严格递增见证，可推出 ¬P，完整回答第二问。",
+      "definitions": "实数幂的底数为 Lean 的 a(n)，即原文 a 的第 n+1 项。指数是实数一除以 n+1，双 atTop 分别表示下标与实数值趋向正无穷。",
+      "dependencies": "从外部见证转接时，正整数 a(n) 至少为 1，因此对 n≥1 有 a(n)^(1/(n+1))≤a(n)^(1/n)。结合经常小于 2 与最终至少为 2 产生矛盾。",
+      "hypotheses": "增长断言只在基准列严格递增且逐项为正，并满足完整内层替换性质时适用。它没有额外假设双指数形式或指定底数。",
+      "nonvacuity": "外部见证同时给出基准列的严格递增和完整替换性质，并在无穷多个块末给出小于 2 的根，实际违反最终超过所有下界的要求。",
+      "quantifiers": "增长结论位于最外层的所有 a 之下。对每个实数下界，存在依赖于 a 与该下界的阈值，使所有更大下标的根都达到该下界。",
+      "scope_and_credit": "1980 年第 63 页 Probably 起首的末句就是此增长猜想。Price 的严格递增反例提供否证，并给出原表述的根下极限恰等于 1 的更强结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "根下极限为 1 仍允许其他下标上的根很大，因此该反例无需证明根列本身收敛到 1。频繁低于某个固定界即可。",
+      "clause": "zh-universal-root-growth",
+      "conclusion": "肯定答案要证明每个这样的 a 的 n 次根最终超过任意界。Price 的同一反例则使不发散成立，因而外部解答方向为否证。",
+      "definitions": "第二类指书中渐近等价替换的中段定义。下标从 1 开始，因此 Lean 以 n+1 作根指数的分母。结论是序列的实数极限到正无穷。",
+      "dependencies": "固定源码的 construction_exists 与 denom_clearing_criterion_finite_tails 提供 a 及其替换性质。theSeq_growth 给出根的子列估计，正性允许从 1/n 转到 1/(n+1)。",
+      "hypotheses": "只考虑正且严格递增并具完整替换性质的 a。否证所用的序列必须同时满足这三部分，不能只展示一个增长缓慢的普通整数列。",
+      "nonvacuity": "在递归序列中，块起点超过前块末项，块长随块号乘以起点的二进对数增长。这样同时得到严格递增与块末根接近 1 的见证。",
+      "quantifiers": "中文的每个指所有符合定义的 a，而根发散的量词要求对所有实数门槛最终成立，哪怕只在稀疏下标处回落也足以否证。",
+      "scope_and_credit": "本中文题面对应目录的第二问。第一问询问指定的双指数列自身是否具有替换性质，Price 的存在性构造没有给出对该指定列的判定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73de34d853c71bc3e1d04d720220f61e937e1fa6913774671d6a4fb39f877d98",
+  "repository": "lean4human/L4H-20261214-001503-FA79-ErdosGrahamTypeTwoIrrationalityForcesRootGrowth",
+  "reviewer_operation": "site-review-1Ez2bmBeqGlqTmK1NqLcy0t0_ODg43QHBm87-QI55nU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读 1980 年专著印刷第 63 页、文件第 59 页。We might call 段以 bₙ/aₙ→1 定义这里的无理序列。段中先问固定双指数列，段末以 Probably 提出根趋于无穷的必要性。前段整数倍扰动的增长结论和后段有界加法扰动的提问都属于各自定义。书影、书名、作者、出版年和页码支持管理引文的 original-conjecture 及 origin.sourceYear 1980。当时原文未回答本项，故 form=conjecture、targetRegistration.kind=open-question，学科、出处和合集分别为 number-theory、monograph、erdos-problems。https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=59\n\n核读 Erdős 1988 年印刷第 105 页、文件第 4 页的 Graham and I modified the definition 段。该段明确写 a₁<a₂<⋯，并重述固定双指数列的第一问。其上一段的根增长陈述对应整数倍替换。固定目录及历史记录显示 2026 年 4 月 2 日补入基准列递增，正整数资格适用于两列。管理引文正确把 1988 年重述与 Bloom 的修订目录用于语境和释义。https://old.renyi.hu/~p_erdos/1988-22.pdf#page=4 https://www.erdosproblems.com/263#content https://www.erdosproblems.com/history/263\n\n同一修订的管理记录和冻结稿双语题名、题面、假设、来源字段逐字相等。两份冻结文件逐字等于固定 Git blob 回传，Lean 文件 SHA-256 等于审核坐标。指定 KaTeX 0.19.1 对英文 6 处、中文 7 处实际内联公式均生成 HTML 与 MathML。逐式核读两列及 n≥1、bₙ/aₙ→1、倒数和上下限及根的 1/n 指数和正无穷目标。中文多出定义末尾回指基准列的 aₙ，数学要求相同。\n\nPrice 于 2026 年 5 月 9 日在第 6338 帖发布第二问的否证并链接独立 Lean 源码。帖文将论证、形式化、整理分别归功于 GPT-5.5 Pro、Aristotle、Claude Opus 4.7。将帖中 mathlib-v4.28.0 的 codez 解码后与 price-linked.lean 逐字节相等，SHA-256 为 f73da0e4c88f970d99f21c727e5e04660ca1034ac7b04da9ae74777e32d08672，Git blob 为 f8170459da96c2cfeea3d43de1f9a2da14a8513c。源码仅导入 Mathlib，链接的版本为 v4.28.0（8f9d9cff6bd728b17a24e163c9402775d9e6a365）。第 45–49 行给出替换谓词，第 1344–1351 行的 erdos263_growth_negative_answer 构造严格递增且根下极限为 1 的第二类无理序列，第 1355–1368 行的 robust_irrationality_does_not_imply_growth 直接否证同一全称增长断言的 1/n 写法。https://www.erdosproblems.com/forum/thread/263#post-6338 https://github.com/leanprover-community/mathlib4/releases/tag/v4.28.0\n\n递归选越来越大的连续块起点，同时用块长比起点的比值控制每块倒数和，并用几何权重满足此前各截断对尾和的预算。在每个截断处，任意渐近替换的尾和至多放大固定倍数，前缀分母乘积至多放大截断长度的固定指数倍。正尾和乘分母乘积依然趋零。有理总和会使同一量再乘其固定分母后成为趋零的正整数，产生矛盾。块末根有无界下标处小于 2，换成冻结的 1/(n+1) 次方仍小于 2。该见证完整否证 Q2，覆盖原问的严格递增范围和对所有 b 的要求。Q1 的指定双指数列、特定底数与扰动的部分结果，以及缺少递增前提的 DeepMind 旧版都不提供本项所需的严格递增反例。Formal Conjectures 固定提交的 Q2 声明采用否定方向，正文为 sorry，属于题意和出处的证据。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/263.lean#L70-L82\n\n第 6338 帖与所链接的独立 Lean 源码未给出可核实的转载许可证。Overleaf 的固定回包为访问授予页，无法证实文稿正文或其许可。Formal Conjectures 自身的 Apache-2.0 声明只为相应仓库文件提供许可依据，Mathlib 的许可也不能认证独立源码的许可。管理引文的 prior-solution 适用于引用该外部否证。此次是冻结目标的来源内容审核。原件没有可核验的 Lean 内核运行结果或本站题仓固定 PR 的 CI 及同次回执，源末的 #print axioms 只是指令。本站 proved 或 disproved 状态仍待对应提交的正式验证与回执。",
+  "source_digest": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263",
+  "target_id": "proposition"
+}

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "04b8e7da5c8a06fbba38e0fa38ec788e168fed3398e10de12ccaeb991f80a3ce",
-      "source": {
-        "revision": "0c43c08d833a71aecec749cf03069327325b3619",
-        "path": "README.md",
-        "sha256": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, page 63. The final sentence of the paragraph beginning “We might call”, on a necessary growth condition.",
-        "prior_credit": "Liam Price reported the strictly increasing counterexample and shared the standalone Lean formalization in May 2026. The post credits GPT-5.5 Pro for the argument, Aristotle for the formalization and Claude Opus 4.7 for the cleanup."
-      },
       "reading": {
         "en": {
           "statement": "Must every Type 2 irrationality sequence $(a_n)_{n\\ge 1}$ satisfy $a_n^{1/n}\\to+\\infty$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于第二类无理序列的增长猜想",
           "value": "一个反例必须给出严格递增的序列，使每个渐近等价的正整数替换都有收敛的无理倒数和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "形式下标 n=0 即原题下标 1，指数从 1 开始，正分母排除零。改变有限多个正 b 项只调整一个有理数并保留可和性。外部声明的指数 1/n 与目标 1/(n+1) 在尾部等价地表达趋于无穷。",
+        "correspondence": {
+          "conclusion": "对每个满足上述完整条件的 a，冻结正向结论为各项取相应次数方根趋于正无穷。Price 的存在性反例可用于否证。",
+          "correspondence": "以 Lean 第 n 项对应原文第 n+1 项。StrictMono 和正性覆盖 a 的定义域，内层蕴含覆盖 b 的限定全称，Summable 与 Irrational 复原实数倒数和的两项要求，最后以实数 atTop 表达根增长。",
+          "definitions": "第二类无理序列是严格递增正整数列，任一与之渐近等价的正整数列的倒数级数都收敛到无理数。1988 年的重述明示严格递增。",
+          "hypotheses": "外层 a 的每项正且严格递增。任意内层 b 的每项正，且实数比值 b/a 趋于 1。只有同时满足这两条替换条件时才要求 b 的倒数和性质。",
+          "reviewer": "site-review-1Ez2bmBeqGlqTmK1NqLcy0t0_ODg43QHBm87-QI55nU",
+          "scope": "覆盖专著原定义下的增长猜想整句。单独的双指数列问题、整数倍扰动及有界加法扰动属于其他命题。外部反例适用于此范围，本站验证须由题仓正式回执完成。",
+          "source_statement": "专著 1980 年第 63 页第二个定义段以 Probably 提出第二类无理序列的根增长必要性。固定目录把该句列为 Erdős Problem 263 的第二问。"
+        },
+        "dependencies": "冻结文件仅导入 Mathlib，并直接写出闭合命题。与 Price 的固定独立源码比较时使用同一实数倒数及极限含义和正底数的实数幂单调性。来源审查核对了源码和数学转接，Lean 内核和本站的验收以题仓 CI 与同次回执为准。",
+        "domains": "Lean 两列均为从自然数到自然数的函数，逐项正性还原题面的正整数值域。比值、倒数、级数和及实数幂全部在实数中求值。",
+        "evidence": {
+          "audit_sha256": "12ddb14800072a2d854be6e54e800567f5cf35a55e4ac2c0a679b459dd3f6e74",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73de34d853c71bc3e1d04d720220f61e937e1fa6913774671d6a4fb39f877d98"
+        },
+        "nonvacuity": "每个正的 a 至少有自替换 b=a。严格递增的调和分母满足外层初始条件却不具替换性质。Price 的严格递增块序列则满足全部前提，因而可实质检验根增长断言。",
+        "preparer": "site-publication-0c43c08d833a71aecec749cf03069327325b3619",
+        "reviewer": "site-review-1Ez2bmBeqGlqTmK1NqLcy0t0_ODg43QHBm87-QI55nU",
+        "source_sha256": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263",
+        "target_digest": "04b8e7da5c8a06fbba38e0fa38ec788e168fed3398e10de12ccaeb991f80a3ce"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, page 63. The final sentence of the paragraph beginning “We might call”, on a necessary growth condition.",
+        "path": "README.md",
+        "prior_credit": "Liam Price reported the strictly increasing counterexample and shared the standalone Lean formalization in May 2026. The post credits GPT-5.5 Pro for the argument, Aristotle for the formalization and Claude Opus 4.7 for the cleanup.",
+        "revision": "0c43c08d833a71aecec749cf03069327325b3619",
+        "sha256": "dc0a6437d05ac3714275ea851b3b2ca8b4e5189f7b0a8a6d6bb35db53c32b263"
+      },
+      "state": "ready",
+      "target_digest": "04b8e7da5c8a06fbba38e0fa38ec788e168fed3398e10de12ccaeb991f80a3ce"
     }
   }
 }
